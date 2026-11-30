@@ -778,15 +778,19 @@ PROOF-POLICY §1 and the ABI belongs in Idris2.
   sibling pin. The receipt above is the only one of its kind here.
 * A receipt is invalidated by a change to a graded artefact, to its checker or
   to its pin, and is then re-earned by the next run, not carried forward.
-* A receipt that is no longer current carries `state: superseded` (a newer
-  receipt replaced it) or `state: regressed` (the source no longer checks), with
-  the reason (PROOF-POLICY §8.4). These are receipt states, not status tokens,
-  and neither receipt is deleted from the history.
+* A receipt that is no longer current carries `state: stale` (its leg's inputs
+  changed after the run), `state: superseded` (a newer run of the leg replaced
+  it) or `state: regressed` (the source no longer checks), with the reason
+  (PROOF-POLICY §8.4). The generator derives `stale` and `superseded` from the
+  ledger and the tree; `regressed` is typed in the ledger. These are receipt
+  states, not status tokens, and no receipt is deleted from the history.
 * `AGDA-PENDING` is the correct correspondence state for a module committed but
   not yet checked. No row in this repository is in that state today: the five
   graded rows are `AGDA-VERIFIED` at the commit above, and each of their Rocq
-  and Lean legs is `re-proved` and `RECONCILED` (a statement about the leg; the
-  receipts of those legs are `superseded`, §Leg records). No leg is `unavailable`:
+  and Lean legs is `re-proved` and `RECONCILED`. That is a statement about the
+  leg's correspondence, not about its receipt: the receipts of run 44931813652
+  are `current` and count toward `PWG-2ii`, and the earlier runs' receipts stay
+  `superseded` (§Leg records). No leg is `unavailable`:
   under §2 that route means a leg that cannot be built, and a hand re-proof was
   available for all ten.
 * Grade counts appear only as the census at the top of this page: a count per
