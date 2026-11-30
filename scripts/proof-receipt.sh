@@ -148,17 +148,23 @@ receipt_invocation() {
 # §8.5.1 input sets, from the tree.
 #  agda: the modules of verification/proofs/agda (all four are graded roots;
 #        check-agda.sh resolves the rest of the cone to the sibling or the
-#        prover), and scripts/fetch-siblings.sh, which holds the sibling's
-#        pin, so a repin changes this digest.  No libraries file is read.
+#        prover); scripts/fetch-siblings.sh, which holds the sibling's pin,
+#        so a repin changes this digest; and scripts/check-agda.sh, the
+#        gate that holds the flags, the cone and postulate scans and the
+#        expected rejections, so a change to the gate re-earns the receipt.
+#        No libraries file is read.
 #  rocq: the .v files directly in verification/proofs/rocq (check-recheck.sh
-#        copies that level only, so the pattern is a glob that stops at "/").
-#  lean: the .lean files of verification/proofs/lean and its Lake package
-#        files (lakefile.toml, lean-toolchain), which the build reads.
+#        copies that level only, so the pattern is a glob that stops at "/"),
+#        and scripts/check-recheck.sh, the checker both recheck legs run
+#        through.
+#  lean: the .lean files of verification/proofs/lean, its Lake package
+#        files (lakefile.toml, lean-toolchain), which the build reads, and
+#        scripts/check-recheck.sh.
 receipt_inputs() {
   case "$1" in
-    agda) git ls-files -- 'verification/proofs/agda/*.agda'; printf '%s\n' scripts/fetch-siblings.sh ;;
-    rocq) git ls-files -- ':(glob)verification/proofs/rocq/*.v' ;;
-    lean) git ls-files -- ':(glob)verification/proofs/lean/*.lean' verification/proofs/lean/lakefile.toml verification/proofs/lean/lean-toolchain ;;
+    agda) git ls-files -- 'verification/proofs/agda/*.agda'; printf '%s\n' scripts/fetch-siblings.sh scripts/check-agda.sh ;;
+    rocq) git ls-files -- ':(glob)verification/proofs/rocq/*.v'; printf '%s\n' scripts/check-recheck.sh ;;
+    lean) git ls-files -- ':(glob)verification/proofs/lean/*.lean' verification/proofs/lean/lakefile.toml verification/proofs/lean/lean-toolchain; printf '%s\n' scripts/check-recheck.sh ;;
     *) receipt_die "unknown prover: $1" ;;
   esac
 }
