@@ -10,8 +10,6 @@ status: "active"
 ssg:
   engine: "casket"
   output_dir: "public"
-  boj_trigger: true
-  cartridge: "ssg-mcp"
 
 # Relationships
 parents:
