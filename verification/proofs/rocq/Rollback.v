@@ -4,7 +4,7 @@
    Rocq recheck leg of ledger row T-1 (PROOF-POLICY §2, route: re-proved).
 
    Source of truth: verification/proofs/agda/TransactionAtomicity.agda,
-   module Rollback, theorem rollback-restores. This file restates that
+   the Rollback module and its rollback-restores theorem. This file restates that
    theorem and proves it again by hand, using only the Rocq prelude.
 
    Why re-proved and not transported: the Agda → Dedukti translator
