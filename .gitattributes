@@ -52,3 +52,6 @@ Containerfile  text eol=lf
 # Lock files
 Cargo.lock  text eol=lf -diff
 flake.lock  text eol=lf -diff
+
+# Rocq proofs share a suffix with Verilog sources.
+verification/proofs/rocq/*.v linguist-language=Coq
