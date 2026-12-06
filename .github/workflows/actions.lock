@@ -16,7 +16,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/dashboard-check.yml':
         - 'actions/checkout@v7.0.1'
-        - 'dtolnay/rust-toolchain@v1'
+        - 'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8'
     '.github/workflows/dependabot-automerge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/dogfood-gate.yml':
@@ -25,7 +25,7 @@ workflows:
         - 'hyperpolymath/k9-ecosystem@main'
     '.github/workflows/e2e.yml':
         - 'actions/checkout@v7.0.1'
-        - 'dtolnay/rust-toolchain@v1'
+        - 'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/idris-abi.yml':
         - 'actions/checkout@v7.0.1'
@@ -102,11 +102,6 @@ dependencies:
     'dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8':
         ref: 'v1'
         commit: 'sha1-683b588c487a69d01f6c6ddf40f036ff682cc2c8'
-        owner_id: 1940490
-        repo_id: 260749683
-    'dtolnay/rust-toolchain@v1':
-        ref: 'v1'
-        commit: 'sha1-02cb101ec7c40f2c49e1d9714d64511d8e1b74de'
         owner_id: 1940490
         repo_id: 260749683
     'editorconfig-checker/action-editorconfig-checker@51f63319f592f97930c73d9c46184d20bd206393':
