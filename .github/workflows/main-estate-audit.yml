@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   estate:
-    uses: hyperpolymath/cicd-suite/.github/workflows/main-estate-audit.yml@b17ec1af1bbf097d77a58ac3363c4cf5db4d7f4a # cicd-suite main, 2026-10-19 (#55)
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/main-estate-audit.yml@f0c2f93a7a5501cba41bed887a514f13f9a7b837 # cicd-suite main, 2026-10-19 (#55)
     with:
       # audits/assail-classifications.a2ml is panic-attack's suppression
       # registry, read from that fixed path; it is not a DEED manifest. A list
