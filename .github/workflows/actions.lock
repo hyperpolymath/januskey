@@ -35,7 +35,7 @@ workflows:
         - 'metadatastician/standards@a797d308c0517d4e2d21cc7f1cb08d41f82b1a12'
     '.github/workflows/squabble.yml':
         - 'actions/checkout@v7.0.1'
-        - 'hyperpolymath/cicd-squabbler@b034fbfe644e9d3cd629f5a0acae6789b6572cfb'
+        - 'hyperpolymath/cicd-squabbler@760f5e05652d5e8f9fd1248f85541b0a269ef41f'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
@@ -134,9 +134,9 @@ dependencies:
         commit: 'sha1-9f3ac506801e8cf9661c4418b85eac599d33e426'
         owner_id: 75048950
         repo_id: 623796603
-    'hyperpolymath/cicd-squabbler@b034fbfe644e9d3cd629f5a0acae6789b6572cfb':
+    'hyperpolymath/cicd-squabbler@760f5e05652d5e8f9fd1248f85541b0a269ef41f':
         ref: 'main'
-        commit: 'sha1-b034fbfe644e9d3cd629f5a0acae6789b6572cfb'
+        commit: 'sha1-760f5e05652d5e8f9fd1248f85541b0a269ef41f'
         owner_id: 6759885
         repo_id: 1284026967
     'hyperpolymath/deed-ecosystem@main':
